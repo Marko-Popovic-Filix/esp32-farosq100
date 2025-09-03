@@ -1,0 +1,39 @@
+menu "PWM Control"
+
+config PWM_CTRL_GPIO
+    int "PWM GPIO"
+    range 0 39
+    default 5
+    help
+        GPIO used for PWM (LEDC).
+
+config PWM_CTRL_FREQ_HZ
+    int "PWM frequency (Hz)"
+    range 1 40000
+    default 5000
+
+config PWM_CTRL_RES_BITS
+    int "PWM resolution (bits)"
+    range 1 15
+    default 10
+    help
+        LEDC duty resolution (1..15). 10 bits = duty 0..1023.
+
+config PWM_CTRL_BREATHE_MIN_PERCENT
+    int "Breathe min percent"
+    range 1 100
+    default 20
+    help
+        Lower bound for the breathe loop (in percent duty).
+
+config PWM_CTRL_BREATHE_STEP_PERCENT
+    int "Breathe step per tick (percent)"
+    range 1 50
+    default 2
+
+config PWM_CTRL_BREATHE_TICK_MS
+    int "Breathe tick period (ms)"
+    range 5 1000
+    default 30
+
+endmenu
